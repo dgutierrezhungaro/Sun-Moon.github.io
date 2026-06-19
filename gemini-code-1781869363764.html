@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun & Moon | Velas Artesanales</title>
+    <style>
+        /* CONFIGURACIÓN ESTILOS GENERALES */
+        :root {
+            --color-fondo: #fbf9f6;
+            --color-principal: #2c2c2c;
+            --color-secundario: #8c7867;
+            --color-tarjeta: #ffffff;
+            --color-whatsapp: #70cf7e;
+            --color-instagram: #c94675;
+            --color-destacado: #b85a75;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-principal);
+            line-height: 1.6;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .titulo-seccion {
+            margin-top: 50px;
+            color: var(--color-secundario);
+            border-bottom: 2px solid #f4eee8;
+            padding-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        p.subtitulo {
+            color: #666;
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            font-size: 1.05rem;
+        }
+
+        /* BIENVENIDA / DEDICATORIA INICIAL */
+        .introduccion-madre {
+            background-color: #f5efe9;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 40px auto 20px auto;
+            max-width: 800px;
+            border-left: 4px solid var(--color-secundario);
+        }
+
+        .introduccion-madre h2 {
+            color: var(--color-secundario);
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .introduccion-madre p {
+            font-style: italic;
+            color: #444;
+            margin-bottom: 0;
+            font-size: 1.05rem;
+        }
+
+        /* PORTADA (HERO) */
+        .portada {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .portada h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .portada p {
+            color: #f0e6df;
+            font-size: 1.3rem;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+        }
+
+        /* CARTA DE FRAGANCIAS Y PERSONALIZACIÓN */
+        .seccion-aromas {
+            background-color: #fff;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            margin: 40px 0;
+            border: 1px solid #f0e8e0;
+        }
+
+        .seccion-aromas h2 {
+            color: var(--color-secundario);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .nota-personalizacion {
+            background-color: #fbf9f6;
+            border: 1px dashed var(--color-secundario);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .nota-personalizacion span {
+            color: var(--color-destacado);
+            font-weight: bold;
+        }
+
+        .bloque-aromas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .bloque-aromas { grid-template-columns: 1fr; }
+        }
+
+        .columna-aromas h3 {
+            font-size: 1.2rem;
+            text-align: left;
+            color: #444;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .lista-aromas {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .lista-aromas li {
+            padding: 6px 12px;
+            background-color: #fdfbf7;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .lista-aromas li::before {
+            content: "•";
+            color: var(--color-secundario);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -0.2em;
+        }
+
+        .lista-aromas li.top-ventas {
+            background-color: #fff0f3;
+            color: #7a203b;
+            font-weight: 500;
+        }
+
+        .lista-aromas li.top-ventas::after {
+            content: "⭐";
+            margin-left: auto;
+            font-size: 0.85rem;
+        }
+
+        .aclaracion-aroma {
+            font-size: 0.8rem;
+            color: #888;
+            font-style: italic;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* GRILLA DE PRODUCTOS */
+        .grilla-velas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .tarjeta-vela {
+            background-color: var(--color-tarjeta);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .tarjeta-vela:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .tarjeta-vela img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .etiqueta-top {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--color-destacado);
+            color: white;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            letter-spacing: 0.5px;
+        }
+
+        .info-vela {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .info-vela h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--color-principal);
+        }
+
+        .info-vela p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            text-align: center;
+            max-width: 100%;
+        }
+
+        .precio {
+            font-weight: 600;
+            color: var(--color-secundario);
+            font-size: 1.2rem;
+            margin-top: auto;
+            letter-spacing: 0.5px;
+        }
+
+        /* SECCIÓN CONTACTO */
+        .contacto {
+            text-align: center;
+            margin: 70px auto 50px auto;
+            max-width: 750px;
+            padding: 0 15px;
+        }
+
+        .contacto h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.1rem;
+            font-weight: bold;
+            color: var(--color-principal);
+            margin-bottom: 20px;
+        }
+
+        .contacto p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 100%;
+        }
+
+        .bloque-botones {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-accion {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 340px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn-accion:active {
+            transform: scale(0.99);
+        }
+
+        .btn-instagram {
+            background-color: var(--color-instagram);
+        }
+
+        .btn-instagram:hover {
+            opacity: 0.9;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--color-whatsapp);
+        }
+
+        .btn-whatsapp:hover {
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #2c2c2c;
+            color: #a09892;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 0;
+            color: #a09892;
+        }
+
+        /* RESPONSIVO MÓVIL */
+        @media (max-width: 600px) {
+            .portada h1 { font-size: 2.6rem; }
+            .portada p { font-size: 1.1rem; }
+            .contacto h2 { font-size: 1.7rem; }
+            .contacto p { font-size: 1rem; }
+            .lista-aromas { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="portada">
+        <h1>Sun & Moon</h1>
+        <p>Velas Artesanales hechas a mano con amor</p>
+    </header>
+
+    <section class="contenedor">
+        <div class="introduccion-madre">
+            <h2>El Arte de Crear con las Manos</h2>
+            <p>Cada una de las velas que verás en esta colección está moldeada, vertida y decorada completamente a mano por mi madre. Son piezas únicas hechas de soja natural, todas elaboradas sin parafina, con esencias delicadas y, sobre todo, con la paciencia y el cariño que solo una madre sabe poner en cada detalle. Un pedacito de luz artesanal para iluminar tu hogar.</p>
+        </div>
+    </section>
+
+    <section class="contenedor">
+        <div class="seccion-aromas">
+            <h2>Nuestra Carta de Fragancias</h2>
+            <div class="nota-personalizacion">
+                ✨ <span>¡Diseña tu vela ideal!</span> Todas nuestras creaciones se pueden personalizar en todo momento. Elige el envase que más te guste y combina o mezcla los aromas como prefieras.
+            </div>
+            
+            <div class="bloque-aromas">
+                <div class="columna-aromas">
+                    <h3>Fragancias Exclusivas</h3>
+                    <ul class="lista-aromas">
+                        <li class="top-ventas">Fresas con nata</li>
+                        <li class="top-ventas">Frutos rojos, vainilla y caramelo</li>
+                        <li class="top-ventas">Seducción</li>
+                        <li>Café con caramelo</li>
+                        <li>Chocolate suizo</li>
+                        <li>Brisa <span class="aclaracion-aroma">(Olor a ropa limpia)</span></li>
+                        <li>Bosque encantado</li>
+                        <li>Pino nevado</li>
+                        <li>Vainilla</li>
+                        <li>Canela</li>
+                        <li>Bambú</li>
+                        <li>Jazmín</li>
+                        <li>Tropical</li>
+                        <li>Coco</li>
+                        <li>Limón</li>
+                        <li>Naranja</li>
+                        <li>Man</li>
+                    </ul>
+                </div>
+
+                <div class="columna-aromas">
+                    <h3>Colección Espiritual</h3>
+                    <ul class="lista-aromas">
+                        <li>Romero</li>
+                        <li>Sándalo</li>
+                        <li>Palo santo</li>
+                        <li>Ruda</li>
+                        <li>Incienso</li>
+                        <li>Salvia blanca <span class="aclaracion-aroma">(Efecto limpieza potente, sin aroma)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="contenedor">
+        <h2 class="titulo-seccion">Colección Esenciales</h2>
+        <p class="subtitulo">Nuestras velas más accesibles y queridas. Perfectas para ambientar cualquier rincón de tu hogar o para regalar un detalle especial.</p>
+
+        <div class="grilla-velas">
+
+            <div class="tarjeta-vela">
+                <span class="etiqueta-top">¡LAS MÁS VENDIDAS!</span>
+                <img src="1000059684.jpg" alt="Colección Home Sun & Moon">
+                <div class="info-vela">
+                    <h3>Colección Home</h3>
+                    <p>Nuestra selección estrella. Velas vertidas en preciosas latas decoradas con motivos geométricos y recipientes de distintos colores y formas. Diseñadas para fundirse uniformemente y llenar tu hogar con las fragancias más solicitadas.</p>
+                    <div class="precio">6,00 €</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059190.jpg" alt="Variedad Aromática Premium Vaso">
+                <div class="info-vela">
+                    <h3>Variedad Aromática Premium (Vaso)</h3>
+                    <p>Una experiencia sensorial única para cada momento. Estas velas combinan un diseño elegante con una cuidada selección de fragancias exclusivas, formuladas para liberar notas aromáticas profundas y envolventes.</p>
+                    <div class="precio">6,00 €</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059189.jpg" alt="Variedad Aromática Premium Frasco">
+                <div class="info-vela">
+                    <h3>Variedad Aromática Premium (Frasco)</h3>
+                    <p>Diseño delicado en tarro de cristal labrado que genera un precioso juego de luces al encender la mecha. Excelente opción para disfrutar de tus fragancias y mezclas favoritas.</p>
+                    <div class="precio">6,00 €</div>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="titulo-seccion">Creaciones Exclusivas y Diseños Especiales</h2>
+        <p class="subtitulo">Obras de arte hechas cera. Diseños de repostería hiperrealista, formas escultóricas y colecciones temáticas moldeadas individualmente.</p>
+
+        <div class="grilla-velas">
+
+            <div class="tarjeta-vela">
+                <img src="1000059185.jpg" alt="Delicia de Fresa y Nata">
+                <div class="info-vela">
+                    <h3>Delicia de Fresa y Nata</h3>
+                    <p>Vela gourmet en copa de postre con base de fresa, una generosa capa de cera batida imitando nata y decorada con siropes artesanales y fresitas de cera en la superficie.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059266.jpg" alt="Tentación de Chocolate - Copa">
+                <div class="info-vela">
+                    <h3>Tentación de Chocolate (Copa)</h3>
+                    <p>Una selección irresistible inspirada en la alta repostería. Con notas intensas a cacao, texturas cremosas de cera batida y detalles hiperrealistas que deleitan los sentidos.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059269.jpg" alt="Tentación de Chocolate - Suprema">
+                <div class="info-vela">
+                    <h3>Tentación de Chocolate (Suprema)</h3>
+                    <p>Elegante postre en capas con detalles de galletas y cítricos de cera en la superficie. Una combinación aromática idónea para los amantes del dulce dulce.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059257.jpg" alt="Tentación de Chocolate - Tarta">
+                <div class="info-vela">
+                    <h3>Choco & Coco (Tarro Rústico)</h3>
+                    <p>Vela bicapa en frasco hermético con tapa de corcho natural. Combina la calidez del chocolate con la suavidad del coco en una estética limpia y artesanal.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059186.jpg" alt="Mandarinas">
+                <div class="info-vela">
+                    <h3>Mandarinas (Diseño Clásico)</h3>
+                    <p>Un toque cítrico y vibrante. Esta vela recrea con absoluta fidelidad la forma y textura de los gajos de mandarina fresca, desprendiendo un aroma chispeante y lleno de energía.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059194.jpg" alt="Mandarinas Especiales">
+                <div class="info-vela">
+                    <h3>Mandarinas (Edición Especial)</h3>
+                    <p>Vaso de cristal que combina los gajos cítricos de cera con elementos florales secos y gemas energéticas en su superficie para una vibración armónica.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059244.jpg" alt="Esencia del Caribe (Coco Real)">
+                <div class="info-vela">
+                    <h3>Esencia del Caribe (Coco Real)</h3>
+                    <p>Auténtica ebanistería aromática. Vela vertida directamente sobre una cáscara natural de coco pulida a mano con mecha de madera crujiente.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059238.jpg" alt="Packs de Regalo Personalizados">
+                <div class="info-vela">
+                    <h3>Detalles y Regalos para Eventos</h3>
+                    <p>Presentación impecable con flores de cera superiores modeladas con precisión. Ideales para recuerdos de comuniones, bodas, bautizos o días especiales.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059183.jpg" alt="Diseños Varios">
+                <div class="info-vela">
+                    <h3>Silueta Escultural</h3>
+                    <p>Un tono violeta profundo decorado con gemas oscuras y flores secas. Perfecta para momentos de meditación, calma y desconexión total.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059188.jpg" alt="Diseños Varios">
+                <div class="info-vela">
+                    <h3>Copa Helada Silvestre</h3>
+                    <p>Una divertida composición que imita una bola de helado cítrico sobre una cama de cera batida, rematada con un simpático detalle de sombrilla veraniega.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000059182.jpg" alt="Diseños Varios">
+                <div class="info-vela">
+                    <h3>Buda Flores & Cristales</h3>
+                    <p>Vela zen con una figura escultórica de Buda acompañada de suculentas de cera de gran detalle y una piedra energética amatista.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000058680.jpg" alt="Diseños Varios">
+                <div class="info-vela">
+                    <h3>Detalle Rústico</h3>
+                    <p>Una muestra de nuestra versatilidad y pasión por los detalles. En esta sección reunimos creaciones únicas y formas especiales que escapan de lo convencional.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+            <div class="tarjeta-vela">
+                <img src="1000058438.jpg" alt="Diseños Varios">
+                <div class="info-vela">
+                    <h3>Colección Metálica</h3>
+                    <p>Una muestra de nuestra versatilidad y pasión por los detalles. En esta sección reunimos creaciones únicas y formas especiales que escapan de lo convencional.</p>
+                    <div class="precio">Consulte precio</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="contenedor">
+        <div class="contacto">
+            <h2>¿Quieres ver más o hacer un pedido?</h2>
+            <p>No hay carritos de compra ni registros complicados. Puedes echar un vistazo a nuestros últimos diseños en Instagram o escribirme directamente para preparar tu pedido a tu gusto.</p>
+            
+            <div class="bloque-botones">
+                <a href="https://www.instagram.com/marihuertass/" class="btn-accion btn-instagram" target="_blank">
+                    Síguenos en Instagram
+                </a>
+
+                <a href="https://wa.me/34646786537?text=¡Hola!%20He%20estado%20viendo%20tu%20catálogo%20web%20de%20Sun%20%26%20Moon%20y%20me%20encantaría%20pedirte%20información%20sobre%20las%20velas%20personalizadas." class="btn-accion btn-whatsapp" target="_blank">
+                    Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sun & Moon - Hecho a mano con amor por mi madre.</p>
+    </footer>
+
+</body>
+</html>
